@@ -33,10 +33,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
-                    <a href="{{ route('lessons.edit', [$course, $lesson]) }}" class="inline-flex items-center rounded-md border border-input bg-background px-3 py-1.5 text-xs font-medium hover:bg-accent">
+                    <a href="{{ route('courses.lessons.edit', [$course, $lesson]) }}" class="inline-flex items-center rounded-md border border-input bg-background px-3 py-1.5 text-xs font-medium hover:bg-accent">
                         Edit
                     </a>
-                    <form method="POST" action="{{ route('lessons.destroy', [$course, $lesson]) }}" onsubmit="return confirm('Delete this lesson?')">
+                    <form method="POST" action="{{ route('courses.lessons.destroy', [$course, $lesson]) }}" onsubmit="return confirm('Delete this lesson?')">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="inline-flex items-center rounded-md bg-destructive/10 px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/20">

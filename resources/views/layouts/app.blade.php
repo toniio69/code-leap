@@ -152,12 +152,16 @@
         <div class="flex flex-1 flex-col min-w-0">
             <!-- Top Navbar -->
             <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-background/95 px-4 backdrop-blur supports-[backdrop-filter]:bg-background/60 sm:px-6">
+                <button id="back-button" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '{{ route('home') }}'; }" aria-label="Go back" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-input bg-background text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                </button>
+
                 <button id="sidebar-toggle" aria-label="Toggle navigation" class="md:hidden flex h-9 w-9 items-center justify-center rounded-md border border-input bg-background text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <span class="hamburger-icon"><span></span><span></span><span></span></span>
                 </button>
 
                 <button id="sidebar-collapse" aria-label="Collapse sidebar" class="hidden md:flex h-9 w-9 items-center justify-center rounded-md border border-input bg-background text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:outline-none focus:ring-2 focus:ring-ring">
-                    <svg id="sidebar-collapse-icon" class="h-5 w-5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/><line x1="6" y1="12" x2="20" y2="12" style="display:none"/></svg>
+                    <span class="hamburger-icon"><span></span><span></span><span></span></span>
                 </button>
 
                 <div class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
@@ -218,6 +222,31 @@
         #app-sidebar.sidebar-collapsed > div:first-child { padding-left: 0.75rem; padding-right: 0.75rem; justify-content: center; }
         #app-sidebar.sidebar-collapsed > div:first-child a { justify-content: center; }
         #app-sidebar.sidebar-collapsed details summary { justify-content: center; }
+
+        /* Animated hamburger → X */
+        .hamburger-icon {
+            position: relative;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+        }
+        .hamburger-icon span {
+            position: absolute;
+            left: 0;
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            border-radius: 1px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hamburger-icon span:nth-child(1) { top: 3px; }
+        .hamburger-icon span:nth-child(2) { top: 9px; }
+        .hamburger-icon span:nth-child(3) { top: 15px; }
+        /* X state */
+        .hamburger-icon.active span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+        .hamburger-icon.active span:nth-child(2) { opacity: 0; }
+        .hamburger-icon.active span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
     </style>
 
     <!-- Sidebar Toggle Scripts -->
@@ -226,6 +255,7 @@
             const toggleBtn = document.getElementById('sidebar-toggle');
             const sidebar = document.getElementById('app-sidebar');
             const backdrop = document.getElementById('sidebar-backdrop');
+            const icon = toggleBtn?.querySelector('.hamburger-icon');
 
             function toggleSidebar() {
                 if (!sidebar) return;
@@ -234,26 +264,32 @@
                     sidebar.classList.remove('hidden');
                     sidebar.classList.add('flex');
                     backdrop?.classList.remove('hidden');
+                    icon?.classList.add('active');
                 } else {
                     sidebar.classList.add('hidden');
                     sidebar.classList.remove('flex');
                     backdrop?.classList.add('hidden');
+                    icon?.classList.remove('active');
                 }
             }
 
             toggleBtn?.addEventListener('click', toggleSidebar);
-            backdrop?.addEventListener('click', toggleSidebar);
+            backdrop?.addEventListener('click', function() {
+                if (icon?.classList.contains('active')) toggleSidebar();
+            });
         })();
 
         (function() {
             const collapseBtn = document.getElementById('sidebar-collapse');
             const sidebar = document.getElementById('app-sidebar');
+            const icon = collapseBtn?.querySelector('.hamburger-icon');
             const KEY = 'sidebar-collapsed';
 
             function apply(collapsed) {
                 if (!sidebar) return;
                 sidebar.classList.toggle('sidebar-collapsed', collapsed);
                 collapseBtn?.setAttribute('aria-expanded', String(!collapsed));
+                icon?.classList.toggle('active', !collapsed);
                 try { localStorage.setItem(KEY, collapsed ? '1' : '0'); } catch (e) {}
             }
 
@@ -261,6 +297,9 @@
             try { stored = localStorage.getItem(KEY); } catch (e) {}
             if (stored === '1') {
                 sidebar?.classList.add('sidebar-collapsed');
+                icon?.classList.remove('active');
+            } else {
+                icon?.classList.add('active');
             }
 
             collapseBtn?.addEventListener('click', function() {

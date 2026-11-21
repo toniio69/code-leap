@@ -66,7 +66,7 @@
                     </span>
                     @if(($course->price ?? 0) > 0)
                         <span class="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-bold text-primary">
-                            ₦{{ number_format($course->price, 2) }}
+                            KSh{{ number_format($course->price, 2) }}
                         </span>
                     @else
                         <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-600">

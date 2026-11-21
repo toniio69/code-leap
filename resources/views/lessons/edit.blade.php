@@ -28,7 +28,7 @@
 
     {{-- Lesson Form --}}
     <div class="rounded-xl border border-border bg-card shadow-xs overflow-hidden">
-        <form method="POST" action="{{ route('lessons.update', [$course, $lesson]) }}">
+        <form method="POST" action="{{ route('courses.lessons.update', [$course, $lesson]) }}">
             @csrf
             @method('PUT')
             <div class="p-6 sm:p-8 space-y-6">

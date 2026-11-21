@@ -56,7 +56,7 @@
                                 <p class="text-sm text-[#91979f]">{{ $payment->course->title ?? 'Direct' }}</p>
                             </div>
                             <span class="text-sm font-semibold {{ $payment->status === 'success' ? 'text-green-600' : 'text-yellow-600' }}">
-                                ₦{{ number_format($payment->amount, 2) }}
+                                KSh{{ number_format($payment->amount, 2) }}
                             </span>
                         </div>
                     @empty

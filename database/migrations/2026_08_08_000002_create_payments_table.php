@@ -14,7 +14,7 @@ return new class extends Migration
             $table->foreignId('course_id')->nullable()->constrained()->onDelete('cascade');
             $table->string('reference')->unique();
             $table->decimal('amount', 10, 2);
-            $table->string('currency')->default('NGN');
+            $table->string('currency')->default('KES');
             $table->string('status')->default('pending'); // pending, success, failed
             $table->string('payment_method')->default('paystack');
             $table->json('metadata')->nullable();

@@ -70,7 +70,7 @@ class PaystackController extends Controller
             'course_id' => $course->id,
             'reference' => $reference,
             'amount' => $course->price,
-            'currency' => 'NGN',
+            'currency' => 'KES',
             'status' => 'pending',
             'payment_method' => 'paystack',
             'metadata' => [

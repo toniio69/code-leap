@@ -29,7 +29,7 @@ class PaystackService
 
     /**
      * Initialize a Paystack transaction.
-     * Amount must be passed in Kobo (e.g. 1000 NGN = 100000 Kobo).
+     * Amount must be passed in cents (e.g. 1000 KES = 100000 cents).
      */
     public function initializeTransaction(array $payload): array
     {

@@ -1,14 +1,17 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
+use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 use Laravel\Socialite\Two\InvalidStateException;
 use Spatie\Permission\Models\Role;
+use Throwable;
 
 class SocialiteController extends Controller
 {
@@ -38,24 +41,44 @@ class SocialiteController extends Controller
             $socialUser = Socialite::driver($provider)->user();
         } catch (InvalidStateException $e) {
             return redirect()->route('login')->with('error', 'Social login session expired. Please try again.');
+        } catch (Throwable $e) {
+            Log::error('Social login failed', [
+                'provider' => $provider,
+                'error' => $e->getMessage(),
+            ]);
+
+            return redirect()->route('login')->with('error', 'Unable to complete social login. Please try again.');
         }
 
-        $user = User::firstOrCreate(
-            ['email' => $socialUser->getEmail()],
-            [
-                'name' => $socialUser->getName() ?? $socialUser->getNickname(),
+        $email = $socialUser->getEmail();
+
+        if (! $email) {
+            return redirect()->route('login')->with('error', 'Your Google account did not share an email address. Please try another sign-in method.');
+        }
+
+        $existingUser = User::where('email', $email)->first();
+
+        if ($existingUser) {
+            $user = $existingUser;
+        } else {
+            $user = User::create([
+                'name' => $socialUser->getName() ?? $socialUser->getNickname() ?? explode('@', $email)[0],
+                'email' => $email,
                 'password' => bcrypt(Str::random(24)),
                 'role' => 'student',
-            ]
-        );
+                'email_verified_at' => now(),
+            ]);
 
-        $role = Role::where('name', 'student')->where('guard_name', 'web')->first();
-        if ($role) {
-            $user->syncRoles([$role->name]);
+            $studentRole = Role::where('name', 'student')->where('guard_name', 'web')->first();
+            if ($studentRole) {
+                $user->assignRole($studentRole->name);
+            }
         }
 
         Auth::login($user);
 
-        return redirect('/dashboard');
+        request()->session()->regenerate();
+
+        return redirect()->intended('/dashboard');
     }
 }

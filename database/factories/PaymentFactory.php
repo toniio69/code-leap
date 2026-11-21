@@ -21,7 +21,7 @@ class PaymentFactory extends Factory
             'course_id' => Course::factory(),
             'reference' => fake()->uuid(),
             'amount' => fake()->randomFloat(2, 100, 10000),
-            'currency' => 'NGN',
+            'currency' => 'KES',
             'status' => fake()->randomElement(['pending', 'success', 'failed']),
             'payment_method' => 'paystack',
             'metadata' => [],

@@ -28,7 +28,7 @@
 
     {{-- Lesson Form --}}
     <div class="rounded-xl border border-border bg-card shadow-xs overflow-hidden">
-        <form method="POST" action="{{ route('lessons.store', $course) }}">
+        <form method="POST" action="{{ route('courses.lessons.store', $course) }}">
             @csrf
             <div class="p-6 sm:p-8 space-y-6">
                 {{-- Title --}}

@@ -50,7 +50,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-mono text-[#384551]">{{ $payment->reference }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-[#384551]">{{ $payment->user->name }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap text-sm text-[#646e78]">{{ $payment->course->title ?? 'N/A' }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#384551]">₦{{ number_format($payment->amount, 2) }}</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-[#384551]">KSh{{ number_format($payment->amount, 2) }}</td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <span class="inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium
                                         {{ $payment->status === 'success' ? 'bg-green-100 text-green-800' : ($payment->status === 'pending' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800') }}">
