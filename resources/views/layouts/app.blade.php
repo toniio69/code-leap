@@ -21,6 +21,43 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @fluxAppearance
     @stack('styles')
+
+    <!-- Sidebar collapse styles -->
+    <style>
+        #app-sidebar.sidebar-collapsed { width: 4.5rem; }
+        #app-sidebar.sidebar-collapsed .sidebar-label { display: none; }
+        #app-sidebar.sidebar-collapsed nav a,
+        #app-sidebar.sidebar-collapsed nav > div > ul > li > a { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
+        #app-sidebar.sidebar-collapsed nav > div > p { text-align: center; padding: 0; }
+        #app-sidebar.sidebar-collapsed > div:first-child { padding-left: 0.75rem; padding-right: 0.75rem; justify-content: center; }
+        #app-sidebar.sidebar-collapsed > div:first-child a { justify-content: center; }
+        #app-sidebar.sidebar-collapsed details summary { justify-content: center; }
+
+        /* Animated hamburger → X */
+        .hamburger-icon {
+            position: relative;
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+        }
+        .hamburger-icon span {
+            position: absolute;
+            left: 0;
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: currentColor;
+            border-radius: 1px;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hamburger-icon span:nth-child(1) { top: 3px; }
+        .hamburger-icon span:nth-child(2) { top: 9px; }
+        .hamburger-icon span:nth-child(3) { top: 15px; }
+        /* X state */
+        .hamburger-icon.active span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+        .hamburger-icon.active span:nth-child(2) { opacity: 0; }
+        .hamburger-icon.active span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
+    </style>
 </head>
 <body class="min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
     <div class="flex min-h-screen w-full">
@@ -211,43 +248,6 @@
             </footer>
         </div>
     </div>
-
-    <!-- Sidebar collapse styles -->
-    <style>
-        #app-sidebar.sidebar-collapsed { width: 4.5rem; }
-        #app-sidebar.sidebar-collapsed .sidebar-label { display: none; }
-        #app-sidebar.sidebar-collapsed nav a,
-        #app-sidebar.sidebar-collapsed nav > div > ul > li > a { justify-content: center; padding-left: 0.75rem; padding-right: 0.75rem; }
-        #app-sidebar.sidebar-collapsed nav > div > p { text-align: center; padding: 0; }
-        #app-sidebar.sidebar-collapsed > div:first-child { padding-left: 0.75rem; padding-right: 0.75rem; justify-content: center; }
-        #app-sidebar.sidebar-collapsed > div:first-child a { justify-content: center; }
-        #app-sidebar.sidebar-collapsed details summary { justify-content: center; }
-
-        /* Animated hamburger → X */
-        .hamburger-icon {
-            position: relative;
-            display: inline-block;
-            width: 20px;
-            height: 20px;
-        }
-        .hamburger-icon span {
-            position: absolute;
-            left: 0;
-            display: block;
-            width: 100%;
-            height: 2px;
-            background-color: currentColor;
-            border-radius: 1px;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .hamburger-icon span:nth-child(1) { top: 3px; }
-        .hamburger-icon span:nth-child(2) { top: 9px; }
-        .hamburger-icon span:nth-child(3) { top: 15px; }
-        /* X state */
-        .hamburger-icon.active span:nth-child(1) { top: 9px; transform: rotate(45deg); }
-        .hamburger-icon.active span:nth-child(2) { opacity: 0; }
-        .hamburger-icon.active span:nth-child(3) { top: 9px; transform: rotate(-45deg); }
-    </style>
 
     <!-- Sidebar Toggle Scripts -->
     <script>

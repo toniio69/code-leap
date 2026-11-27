@@ -1,4 +1,5 @@
 <x-layouts.settings>
+    <div class="space-y-8">
     <form wire:submit="updateProfileInformation" class="p-6 space-y-6">
         <div class="space-y-6">
             <div>
@@ -65,4 +66,5 @@
     @if ($this->showDeleteUser)
         <livewire:pages.settings.delete-user-form />
     @endif
+    </div>
 </x-layouts.settings>
