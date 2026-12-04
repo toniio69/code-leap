@@ -17,7 +17,7 @@
         <nav class="border-b border-gray-200 bg-white">
             <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
                 <a href="{{ url('/') }}" class="flex items-center gap-2">
-                    <img src="{{ asset('Code Leap logo.png') }}" alt="Code Leap" class="h-8 w-auto">
+                    <img src="{{ asset('favicon.png') }}" alt="Code Leap" width="32" height="32" loading="eager" decoding="async" class="h-8 w-8 rounded object-cover">
                     <span class="text-xl font-bold tracking-wider text-gray-800">{{ config('app.name') }}</span>
                 </a>
                 <div class="flex items-center gap-3 text-sm text-gray-600">

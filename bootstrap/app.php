@@ -7,6 +7,7 @@ foreach ($it as $f) {
     }
 }
 
+use App\Http\Middleware\ContentSecurityPolicy;
 use App\Http\Middleware\EnsureUserIsAdmin;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Auth\Middleware\Authenticate;
@@ -26,6 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->web(append: [
+            ContentSecurityPolicy::class,
+        ]);
+
         $middleware->preventRequestForgery(except: [
             'paystack/webhook',
         ]);

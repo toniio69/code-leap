@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "@fontsource-variable/inter";
+/* Only latin + latin-ext subsets of Inter are loaded — drops ~95 KB of
+   unused cyrillic/greek/vietnamese woff2 files per page load. */
+@import "./fonts.css";
 
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

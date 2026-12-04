@@ -79,6 +79,10 @@ return [
         'shop_url' => env('PAYSTACK_SHOP_URL', 'https://paystack.shop/pay/k5e1uo1j4h'),
     ],
 
+    'mailtrap' => [
+        'api_key' => env('MAILTRAP_API_TOKEN'),
+    ],
+
     'youtube' => [
         'api_key' => env('YOUTUBE_API_KEY'),
     ],

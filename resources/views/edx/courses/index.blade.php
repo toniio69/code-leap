@@ -54,7 +54,7 @@
                 <div class="group flex flex-col justify-between overflow-hidden rounded-xl border border-border bg-card shadow-xs transition-all hover:shadow-md hover:border-primary/40">
                     <div class="aspect-video w-full overflow-hidden bg-muted">
                         @if($course->image_url)
-                            <img src="{{ $course->image_url }}" alt="{{ $course->title }}" class="h-full w-full object-cover">
+                            <img src="{{ $course->image_url }}" alt="{{ $course->title }}" loading="lazy" decoding="async" class="h-full w-full object-cover">
                         @else
                             <div class="flex h-full w-full items-center justify-center bg-linear-to-br from-primary/10 to-primary/5 text-xs font-semibold text-primary">
                                 {{ $course->title }}

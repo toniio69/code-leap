@@ -78,6 +78,8 @@
                                 <img
                                     src="{{ asset('storage/' . $course->cover_image) }}"
                                     alt="{{ $course->title }}"
+                                    loading="lazy"
+                                    decoding="async"
                                     class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                                 >
                             @else

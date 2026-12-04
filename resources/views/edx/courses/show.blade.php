@@ -50,7 +50,7 @@
             <div class="flex flex-col justify-between space-y-4 rounded-lg border border-border bg-muted/20 p-5">
                 <div class="aspect-video w-full overflow-hidden rounded-lg bg-muted border border-border">
                     @if($course->image_url)
-                        <img src="{{ $course->image_url }}" alt="{{ $course->title }}" class="h-full w-full object-cover">
+                        <img src="{{ $course->image_url }}" alt="{{ $course->title }}" loading="lazy" decoding="async" class="h-full w-full object-cover">
                     @else
                         <div class="flex h-full w-full items-center justify-center text-xs font-semibold text-muted-foreground">
                             {{ $course->title }}
